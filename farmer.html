@@ -9,6 +9,25 @@
 <link rel="stylesheet" href="far.css">
 
 <style>
+    .delete-btn {
+    margin-left: auto;
+    height: 45px;
+    padding: 0 20px;
+    background: #c0392b;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.delete-btn:hover {
+    background: #e74c3c;
+    transform: scale(1.05);
+}
+
 /* RIGHT SIDE PRODUCT DISPLAY */
 #productList {
     position: absolute;
@@ -100,20 +119,25 @@ function loadProducts() {
 
     container.innerHTML = `<h2 style="color:#faebc1; margin-bottom:15px;">Listed Products :</h2>`;
 
-    farmerProducts.forEach(product => {
-        container.innerHTML += `
-            <div class="product-card">
-                <img src="${product.img}" alt="Product Image">
+    farmerProducts.forEach((product, index) => {
+    container.innerHTML += `
+        <div class="product-card">
+            <img src="${product.img}" alt="Product Image">
 
-                <div class="product-details">
-                    <h4>${product.name}</h4>
-                    <p><b>Price:</b> ₹${product.price}/kg</p>
-                    <p><b>Stock:</b> ${product.stock} kg</p>
-                    <p><b>Location:</b> ${product.place}</p>
-                </div>
+            <div class="product-details">
+                <h4>${product.name}</h4>
+                <p><b>Price:</b> ₹${product.price}/kg</p>
+                <p><b>Stock:</b> ${product.stock} kg</p>
+                <p><b>Location:</b> ${product.place}</p>
             </div>
-        `;
-    });
+
+            <button class="delete-btn" onclick="deleteProduct(${index})">
+                Remove
+            </button>
+        </div>
+    `;
+});
+
 }
 
 function addProduct() {
@@ -144,9 +168,19 @@ function addProduct() {
 
     loadProducts(); // refresh list without reloading
 }
+function deleteProduct(index) {
+    let farmerProducts = JSON.parse(localStorage.getItem("farmerProducts")) || [];
+
+    farmerProducts.splice(index, 1);
+
+    localStorage.setItem("farmerProducts", JSON.stringify(farmerProducts));
+
+    loadProducts();
+}
 
 window.onload = loadProducts;
 </script>
 
 </body>
 </html>
+
